@@ -180,6 +180,16 @@ namespace RevitFamilyImporter
 
                 AddItemSafe(modelPanel, linkConflictButtonData);
 
+                PushButtonData linkedViewsButton = CreateButton(
+                    name: "VistasDosLinks",
+                    text: "Vistas\ndos Links",
+                    assemblyName: assemblyPath,
+                    className: "RevitFamilyImporter.LinkedViews.LinkedViewsCommand",
+                    iconKind: RibbonIconKind.LinkedViews
+                );
+                linkedViewsButton.ToolTip = "Definir a vista vinculada de várias instâncias de links na vista ativa";
+                AddItemSafe(modelPanel, linkedViewsButton);
+
                 PushButtonData internalConflictButtonData = CreateButton(
                     name: "ConflitosNoProjeto",
                     text: "Conflitos\nno Projeto",

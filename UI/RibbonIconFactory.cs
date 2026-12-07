@@ -25,6 +25,7 @@ namespace RevitFamilyImporter.UI
         SelectIdentical,
         VisibilityInspector,
         LinkConflicts,
+        LinkedViews,
         InternalConflicts,
         DwgConflicts
     }
@@ -76,6 +77,9 @@ namespace RevitFamilyImporter.UI
                         break;
                     case RibbonIconKind.LinkConflicts:
                         DrawLinkConflicts(context);
+                        break;
+                    case RibbonIconKind.LinkedViews:
+                        DrawLinkedViews(context);
                         break;
                     case RibbonIconKind.InternalConflicts:
                         DrawInternalConflicts(context);
@@ -308,6 +312,25 @@ namespace RevitFamilyImporter.UI
             context.DrawEllipse(null, CreatePen(blue, 2.1), new WpfPoint(20, 22), 5, 5);
             context.DrawLine(CreatePen(blue, 2.4), new WpfPoint(23.8, 25.8), new WpfPoint(28.5, 30.5));
             context.DrawEllipse(green, null, new WpfPoint(20, 22), 1.6, 1.6);
+        }
+
+        private static void DrawLinkedViews(DrawingContext context)
+        {
+            // Folhas sobrepostas representam o projeto e o vínculo; o olho indica a vista.
+            context.DrawRoundedRectangle(CreateBrush("#FFFFFF"), CreatePen("#174A72", 1.3), new Rect(3.5, 4.5, 16, 21), 2, 2);
+            context.DrawLine(CreatePen("#9CB6D9", 1), new WpfPoint(7, 9), new WpfPoint(15, 9));
+            context.DrawLine(CreatePen("#9CB6D9", 1), new WpfPoint(7, 12), new WpfPoint(13, 12));
+            context.DrawRoundedRectangle(CreateBrush("#E9F8F3"), CreatePen("#2D8F6F", 1.3), new Rect(14, 9, 14, 18), 2, 2);
+            var eye = new StreamGeometry();
+            using (var shape = eye.Open())
+            {
+                shape.BeginFigure(new WpfPoint(11, 19), true, true);
+                shape.BezierTo(new WpfPoint(14, 14), new WpfPoint(21, 14), new WpfPoint(25, 19), true, false);
+                shape.BezierTo(new WpfPoint(21, 24), new WpfPoint(14, 24), new WpfPoint(11, 19), true, false);
+            }
+            eye.Freeze();
+            context.DrawGeometry(CreateBrush("#FFFFFF"), CreatePen("#2563EB", 1.5), eye);
+            context.DrawEllipse(CreateBrush("#2563EB"), null, new WpfPoint(18, 19), 2.1, 2.1);
         }
 
         private static void DrawLinkConflicts(DrawingContext context)

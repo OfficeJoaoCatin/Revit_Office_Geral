@@ -2,6 +2,7 @@
 
     <PropertyGroup>
     <RevitVersion Condition="'$(RevitVersion)' == ''">2025</RevitVersion>
+    <DefineConstants Condition="'$(RevitVersion)' == '2023'">$(DefineConstants);REVIT2023</DefineConstants>
     <TargetFramework Condition="'$(RevitVersion)' == '2023' Or '$(RevitVersion)' == '2024'">net48</TargetFramework>
     <TargetFramework Condition="'$(RevitVersion)' != '2023' And '$(RevitVersion)' != '2024'">net8.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>

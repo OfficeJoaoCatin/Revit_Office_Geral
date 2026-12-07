@@ -1,0 +1,33 @@
+<Window x:Class="RevitFamilyImporter.LinkedViews.LinkedViewsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Vistas dos Links" Width="980" Height="620" MinWidth="700" MinHeight="430"
+        WindowStartupLocation="CenterOwner" Background="#EEF2F6">
+    <Grid Margin="18">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <TextBlock Text="Definir vistas dos links" FontSize="20" FontWeight="SemiBold"/>
+        <TextBlock Grid.Row="1" Margin="0,6,0,12" TextWrapping="Wrap" Text="As alterações serão feitas somente no V/G da vista ativa. Escolha uma vista para cada link marcado."/>
+        <TextBlock Grid.Row="2" x:Name="ActiveViewText" FontWeight="SemiBold"/>
+        <DockPanel Grid.Row="3" Margin="0,8,0,10">
+            <Button DockPanel.Dock="Right" Content="Aplicar aos selecionados" Padding="10,4" Margin="8,0,0,0" Click="ApplyCommon_Click"/>
+            <ComboBox x:Name="CommonView" MinHeight="28" ToolTip="Mostra vistas de mesmo nome e tipo presentes em todos os links selecionados na tabela."/>
+        </DockPanel>
+        <DataGrid Grid.Row="4" x:Name="Links" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False" EnableRowVirtualization="True" SelectionMode="Extended" SelectionUnit="FullRow" SelectionChanged="Links_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridCheckBoxColumn Header="Aplicar" Binding="{Binding Selected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="65"/>
+                <DataGridTextColumn Header="Instância do link" Binding="{Binding Name}" IsReadOnly="True" Width="*" MinWidth="200"/>
+                <DataGridTemplateColumn Header="Vista do link" Width="*" MinWidth="240">
+                    <DataGridTemplateColumn.CellTemplate><DataTemplate>
+                        <ComboBox ItemsSource="{Binding Views}" SelectedItem="{Binding SelectedView, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" DisplayMemberPath="Label" MinWidth="180" Margin="2"/>
+                    </DataTemplate></DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Situação" Binding="{Binding Status}" IsReadOnly="True" Width="190"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <TextBlock Grid.Row="5" Margin="0,8,0,8" TextWrapping="Wrap" Foreground="#596579" Text="Use Ctrl para selecionar linhas e escolha uma vista comum. A caixa Aplicar define quais links serão alterados. Ao mudar para By Linked View, o Revit pode redefinir opções dependentes."/>
+        <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Cancelar" IsCancel="True" Padding="14,6" Margin="0,0,8,0"/>
+            <Button Content="Aplicar" IsDefault="True" Padding="16,6" Click="Apply_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
